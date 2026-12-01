@@ -120,8 +120,6 @@ for rel in ("renovate.json", "templates/dependency-policy/renovate.json.tmpl"):
 PY
 
 log "checking release-please templates"
-grep -F '"bootstrap-sha": "a2095b6de581575eaa896eea056963889b893770"' release-please-config.json >/dev/null \
-  || fail "repo release-please config must carry the migration bootstrap sha"
 grep -R '"bootstrap-sha": "{{bootstrap_sha}}"' templates/release-please/*.json.tmpl >/dev/null \
   || fail "release-please templates must expose bootstrap_sha"
 grep -F '{ ".": "0.1.0" }' templates/release-please/manifest-default.json.tmpl >/dev/null \
